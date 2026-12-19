@@ -58,6 +58,6 @@ I started this project to learn rust and understand how program or machine learn
 
 ## AI Disclosure
 
-No AI usage is used only for code exact generation of the program. I only used it as a tool to learned Rust faster and efficienlty. AI may be involved in future developement as the program becomes more complicated than current implementation
+No AI usage is used for exact code generation of the program. I only used it as a tool to learned Rust faster and efficienlty. AI may be involved in future developement as the program becomes more complicated than current implementation
 
 **Build for Hach Club**
