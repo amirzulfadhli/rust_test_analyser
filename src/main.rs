@@ -1,30 +1,37 @@
 use std::collections::HashMap;
 
 fn main() {
-    let mut text = String::new();
-    println!("Enter text :");
+    loop {
+        let mut text = String::new();
+        println!("\nEnter text or type 'exit' to quit:");
 
-    let byte = std::io::stdin().read_line(&mut text).unwrap();
+        let byte = std::io::stdin().read_line(&mut text).unwrap();
 
-    println!("\nStatistics");
-    println!("Bytes read   : {}", byte);
+        if text.trim().eq_ignore_ascii_case("exit") {
+            println!("Exiting program");
+            break;
+        }
 
-    let number_of_characters = count_characters(&text);
-    println!("Characters   : {}", number_of_characters);
+        println!("\nStatistics");
+        println!("Bytes read   : {}", byte);
 
-    let token = tokenizer(&text);
-    // println!("Tokens      : {:?}", token);
+        let number_of_characters = count_characters(&text);
+        println!("Characters   : {}", number_of_characters);
 
-    let number_of_words = count_words(&token);
-    println!("Total words  : {}", number_of_words);
+        let token = tokenizer(&text);
+        // println!("Tokens      : {:?}", token);
 
-    let unique_words = count_unique_words(&token);
-    println!("Unique words : {}", unique_words);
+        let number_of_words = count_words(&token);
+        println!("Total words  : {}", number_of_words);
 
-    println!("\nWord frequency");
-    let word_frequency = count_word_frequency(&token);
-    for (word, count) in word_frequency.iter() {
-        println!("{} : {}", word, count);
+        let unique_words = count_unique_words(&token);
+        println!("Unique words : {}", unique_words);
+
+        println!("\nWord frequency");
+        let word_frequency = count_word_frequency(&token);
+        for (word, count) in word_frequency.iter() {
+            println!("{} : {}", word, count);
+        }
     }
 }
 
