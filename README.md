@@ -12,6 +12,10 @@ A simple command line text analyser using rust. It read text from the user and v
 - Remove ASCII punctuation (! , . @ # $ % ^ " ')
 - Convert letters to lowercase
 
+## Demo
+
+![Rust Text Analyser Demo](assets/demo.gif)
+
 ## How to run
 
 Clone the repo:
