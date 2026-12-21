@@ -12,7 +12,7 @@ fn main() {
             break;
         }
 
-        println!("\nStatistics");
+        println!("\n======== Statistics ========\n");
         println!("Bytes read   : {}", byte);
 
         let number_of_characters = count_characters(&text);
@@ -27,7 +27,9 @@ fn main() {
         let unique_words = count_unique_words(&token);
         println!("Unique words : {}", unique_words);
 
-        println!("\nWord frequency");
+        // longest word, most frequent word
+
+        println!("\n====== Word frequency ======\n");
         let word_frequency = count_word_frequency(&token);
         for (word, count) in word_frequency.iter() {
             println!("{} : {}", word, count);
@@ -82,4 +84,58 @@ fn count_word_frequency(text: &[String]) -> HashMap<String, usize> {
             .or_insert(1); // if doesnt exist remain 1
     }
     word_count
+}
+
+// unit testing
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    // test count characters
+    fn test_count_characters() {
+        assert_eq!(count_characters("Hello!!"), 7);
+    }
+    #[test]
+    // test empty characters
+    fn test_empty_characters() {
+        assert_eq!(count_characters(""), 0);
+    }
+    #[test]
+    // test punctuation only
+    fn test_punctuation_only() {
+        assert_eq!(count_characters("!@#$%^&*"), 8);
+    }
+    #[test]
+    // test tokenizer
+    fn test_tokenizer() {
+        let _text = "Hello"; //world! this is a test
+        let _expected_tokens = vec!["hello".to_string()];
+        assert_eq!(tokenizer(_text), _expected_tokens);
+    }
+    #[test]
+    // test count words
+    fn test_count_words() {
+        let _token = vec!["hello".to_string()];
+        assert_eq!(count_words(&_token), 1);
+    }
+    #[test]
+    // test count unique words
+    fn test_count_unique_words() {
+        let _token = vec!["hello".to_string(), "world".to_string()];
+        assert_eq!(count_unique_words(&_token), 2);
+    }
+    #[test]
+    // test count word frequency
+    fn test_count_word_frequency() {
+        let _token = vec![
+            "hello".to_string(),
+            "world".to_string(),
+            "hello".to_string(),
+        ];
+        let mut expected_frequency = HashMap::new();
+        expected_frequency.insert("hello".to_string(), 2);
+        expected_frequency.insert("world".to_string(), 1);
+        assert_eq!(count_word_frequency(&_token), expected_frequency);
+    }
 }
